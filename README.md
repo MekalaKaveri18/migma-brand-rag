@@ -60,30 +60,6 @@ Campaign prompt ──▶ embed ──▶ retrieve top-k ┘
    Open http://localhost:3000, index a couple of brand documents (a tone
    guide and a past email work well), then run a campaign prompt and compare.
 
-## Demo script (for a portfolio walkthrough)
-
-1. Pick a brand with a genuinely distinctive voice — something a generic LLM
-   wouldn't guess from the prompt alone.
-2. Index 3–5 chunks: a tone/voice guide, one or two past emails, maybe a
-   "don't say this" list.
-3. Run one campaign prompt. Point at the "without" column first, then the
-   "with" column, then the context trail underneath it — that's the receipt
-   for *why* the second one sounds like the brand.
-
-## What's intentionally left for you to extend
-
-- **Auth** — this scaffold has no user accounts; `brandId` is a hardcoded
-  demo string in `src/app/page.tsx`. Swap in Supabase Auth or Clerk and scope
-  `brandId` to the logged-in user's workspace.
-- **File uploads** — `BrandUpload` takes pasted text. Wiring up PDF/DOCX
-  upload means extracting text server-side before it hits `chunkText`.
-- **Re-ranking** — retrieval here is pure cosine similarity. A re-ranking
-  step (or a recency/performance weighting on past emails) would sharpen
-  results as the knowledge base grows.
-- **Rate limits** — Migma's free tier allows 10 requests/minute; the demo
-  fires two generate calls per comparison, so keep that in mind if you wire
-  up a public-facing demo.
-
 ## Stack
 
 Next.js 14 (App Router, TypeScript) · Supabase Postgres + pgvector · OpenAI
